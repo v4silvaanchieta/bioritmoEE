@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrega Final - Bio Ritmo & V4 Company</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Configuração do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#FFFBF5',
+                        secondary: '#202324',
+                        tertiary: '#F0E5D5',
+                        v4red: '#E50914',
+                        darkAlt: '#161819',
+                        darker: '#0d0e0f'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #161819;
+            color: #FFFBF5;
+            overflow-x: hidden;
+        }
+
+        /* Classes para animação on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Animação do Fundo da Headline */
+        .area {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(240, 229, 213, 0.1);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .circles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .circles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-1000px) scale(1.5); opacity: 0; }
+        }
+
+        /* Glassmorphism sofisticado */
+        .glass-card {
+            background: rgba(32, 35, 36, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(32, 35, 36, 0.6);
+            border-color: rgba(240, 229, 213, 0.15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(-5px);
+        }
+
+        /* Timeline Styles refiandos */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(229,9,20,0.8), rgba(240,229,213,0.3), transparent);
+            transform: translateX(-50%);
+        }
+        @media (max-width: 768px) {
+            .timeline-container::before {
+                left: 2rem;
+            }
+        }
+
+        /* ==========================================
+           EFEITO DE BRILHO/GLOW ANIMADO NA IMAGEM
+           ========================================== */
+        .glow-image-container {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        /* O blur animado que fica por trás da imagem */
+        .glow-image-container::before {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            background: linear-gradient(45deg, rgba(229,9,20,0), rgba(229,9,20,0.6), rgba(240,229,213,0.4), rgba(229,9,20,0));
+            z-index: 0;
+            filter: blur(25px);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            background-size: 200% 200%;
+            border-radius: inherit;
+        }
+
+        .glow-image-container:hover {
+            transform: translateY(-8px);
+            border-color: rgba(240,229,213,0.3);
+        }
+
+        /* Ativa a opacidade e a animação do brilho no hover */
+        .glow-image-container:hover::before {
+            opacity: 1;
+            animation: animate-glow-move 3s ease infinite alternate;
+        }
+
+        @keyframes animate-glow-move {
+            0% { background-position: 0% 50%; filter: blur(20px); opacity: 0.6; }
+            100% { background-position: 100% 50%; filter: blur(35px); opacity: 1; }
+        }
+
+        .glow-image-container img {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ==========================================
+           LUZ DO CURSOR GLOBAL (CURSOR GLOW)
+           ========================================== */
+        #cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 600px;
+            height: 600px;
+            /* Núcleo Bege (Terciário) com aura Vermelha (V4 Red) */
+            background: radial-gradient(circle, rgba(240,229,213,0.08) 0%, rgba(229,9,20,0.05) 30%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-v4red selection:text-white">
+
+    <!-- Header Fixo -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-darkAlt/80 backdrop-blur-md shadow-2xl border-b border-white/5 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-center items-center gap-8">
+            <img src="https://brand.v4company.com/_next/image?url=%2Fimages%2Flogos%2Fsimbolo-company.webp&w=256&q=75" alt="V4 Company" class="h-8 md:h-10 object-contain hover:scale-105 transition-transform">
+            <div class="h-8 w-px bg-tertiary/20"></div>
+            <!-- Logo atualizada da Bio Ritmo -->
+            <img src="https://landing-pages-smart.s3.amazonaws.com/ebooks/bioritmo/assets/_dist/images/logos/logo.png" alt="Bio Ritmo" class="h-6 md:h-8 object-contain hover:scale-105 transition-transform">
+        </div>
+    </header>
+
+    <!-- Hero Section com Efeito Parallax -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden bg-fixed bg-center bg-cover" style="background-image: url('https://assets-bio-digital-cms.bioritmo.com.br/DSC_09036_desktop_7162ec9116.webp');">
+        <!-- Overlay escuro para manter o contraste do texto e transição Parallax -->
+        <div class="absolute inset-0 bg-gradient-to-b from-darker/90 via-darkAlt/80 to-secondary z-0"></div>
+        
+        <div class="area">
+            <ul class="circles">
+                <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+            </ul>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto reveal">
+            <span class="inline-block py-1.5 px-4 rounded-full bg-white/5 border border-white/10 text-tertiary text-xs md:text-sm font-semibold tracking-widest mb-8 uppercase backdrop-blur-sm">V4 Silva Anchieta & Co</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-primary leading-tight mb-6 drop-shadow-2xl tracking-tight">
+                Entrega Final do Diagnóstico e Planejamento de Marketing e Vendas
+            </h1>
+            <h2 class="text-2xl md:text-4xl font-bold text-tertiary mb-6 drop-shadow-lg">
+                Bio Ritmo
+            </h2>
+            <div class="w-16 h-1 bg-v4red mx-auto mb-6 rounded-full"></div>
+            <p class="text-lg md:text-2xl font-light text-primary/90 italic tracking-wide">
+                Excelência que se adapta ao seu tempo.
+            </p>
+        </div>
+        
+        <!-- Gradient de transição suave para a próxima secção -->
+        <div class="absolute bottom-0 w-full h-40 bg-gradient-to-t from-secondary to-transparent z-10"></div>
+    </section>
+
+    <!-- Timeline: TUDO QUE VOCÊ APRENDEU NO PROJETO -->
+    <section class="py-24 bg-secondary relative">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-3xl md:text-5xl font-black text-primary uppercase tracking-wider mb-4">
+                    Tudo que você aprendeu no projeto
+                </h2>
+                <p class="text-tertiary/70 text-lg">A jornada estratégica construída até aqui.</p>
+            </div>
+            
+            <div class="relative timeline-container">
+                <!-- Item 1 -->
+                <div class="relative z-10 flex items-center justify-between w-full mb-12 md:flex-row flex-col reveal">
+                    <div class="md:w-5/12 w-full md:text-right md:pr-10 pl-16 md:pl-0 mb-4 md:mb-0">
+                        <h3 class="text-2xl font-bold text-tertiary">Semana 1</h3>
+                    </div>
+                    <div class="absolute left-8 md:left-1/2 w-8 h-8 rounded-full bg-secondary border-4 border-tertiary transform -translate-x-1/2 flex items-center justify-center shadow-[0_0_10px_rgba(240,229,213,0.3)]">
+                        <div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                    </div>
+                    <div class="md:w-5/12 w-full pl-16 md:pl-10">
+                        <div class="p-6 glass-card rounded-2xl">
+                            <p class="text-lg text-primary font-medium">Kick-Off e Oferta Principal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative z-10 flex items-center justify-between w-full mb-12 md:flex-row-reverse flex-col reveal reveal-delay-1">
+                    <div class="md:w-5/12 w-full md:text-left md:pl-10 pl-16 md:pl-0 mb-4 md:mb-0">
+                        <h3 class="text-2xl font-bold text-tertiary">Semana 2</h3>
+                    </div>
+                    <div class="absolute left-8 md:left-1/2 w-8 h-8 rounded-full bg-secondary border-4 border-tertiary transform -translate-x-1/2 flex items-center justify-center shadow-[0_0_10px_rgba(240,229,213,0.3)]">
+                        <div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                    </div>
+                    <div class="md:w-5/12 w-full pl-16 md:pr-10 text-left md:text-right">
+                        <div class="p-6 glass-card rounded-2xl">
+                            <p class="text-lg text-primary font-medium">Pesquisa de Mercado & Posicionamento</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative z-10 flex items-center justify-between w-full mb-12 md:flex-row flex-col reveal reveal-delay-2">
+                    <div class="md:w-5/12 w-full md:text-right md:pr-10 pl-16 md:pl-0 mb-4 md:mb-0">
+                        <h3 class="text-2xl font-bold text-tertiary">Semana 3</h3>
+                    </div>
+                    <div class="absolute left-8 md:left-1/2 w-8 h-8 rounded-full bg-secondary border-4 border-tertiary transform -translate-x-1/2 flex items-center justify-center shadow-[0_0_10px_rgba(240,229,213,0.3)]">
+                        <div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                    </div>
+                    <div class="md:w-5/12 w-full pl-16 md:pl-10">
+                        <div class="p-6 glass-card rounded-2xl">
+                            <p class="text-lg text-primary font-medium">Diagnóstico de Marketing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative z-10 flex items-center justify-between w-full mb-12 md:flex-row-reverse flex-col reveal reveal-delay-3">
+                    <div class="md:w-5/12 w-full md:text-left md:pl-10 pl-16 md:pl-0 mb-4 md:mb-0">
+                        <h3 class="text-2xl font-bold text-tertiary">Semana 4</h3>
+                    </div>
+                    <div class="absolute left-8 md:left-1/2 w-8 h-8 rounded-full bg-secondary border-4 border-tertiary transform -translate-x-1/2 flex items-center justify-center shadow-[0_0_10px_rgba(240,229,213,0.3)]">
+                        <div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                    </div>
+                    <div class="md:w-5/12 w-full pl-16 md:pr-10 text-left md:text-right">
+                        <div class="p-6 glass-card rounded-2xl">
+                            <p class="text-lg text-primary font-medium">Diagnóstico Comercial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 (Destaque) -->
+                <div class="relative z-10 flex items-center justify-between w-full md:flex-row flex-col reveal">
+                    <div class="md:w-5/12 w-full md:text-right md:pr-10 pl-16 md:pl-0 mb-4 md:mb-0">
+                        <h3 class="text-3xl font-black text-v4red tracking-wide">Semana 5</h3>
+                    </div>
+                    <div class="absolute left-8 md:left-1/2 w-12 h-12 rounded-full bg-v4red border-4 border-secondary shadow-[0_0_20px_rgba(229,9,20,0.8)] transform -translate-x-1/2 flex items-center justify-center z-20">
+                        <i class="fa-solid fa-flag-checkered text-white text-lg"></i>
+                    </div>
+                    <div class="md:w-5/12 w-full pl-16 md:pl-10">
+                        <div class="p-8 bg-gradient-to-br from-v4red/20 to-v4red/5 border border-v4red/40 rounded-2xl shadow-[0_10px_40px_rgba(229,9,20,0.2)] transform hover:-translate-y-2 transition duration-500">
+                            <h4 class="text-2xl md:text-3xl text-primary font-bold mb-2">Plano de Marketing e Vendas</h4>
+                            <p class="text-tertiary/90 text-lg">A etapa final de consolidação estratégica.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSSO NORTE -->
+    <section class="py-24 bg-darkAlt border-y border-white/5">
+        <div class="container mx-auto px-4 max-w-5xl text-center">
+            <h2 class="text-sm font-bold text-v4red tracking-widest uppercase mb-2 reveal">Diretriz Estratégica</h2>
+            <h3 class="text-4xl md:text-5xl font-black text-primary mb-6 reveal">NOSSO NORTE</h3>
+            <p class="text-xl md:text-2xl text-tertiary/80 font-light mb-16 max-w-3xl mx-auto reveal">
+                Qual o principal objetivo que deseja alcançar com a V4 Company?
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Objetivo 1 -->
+                <div class="glass-card p-10 rounded-3xl border-t-4 border-t-tertiary text-left reveal reveal-delay-1">
+                    <div class="bg-tertiary/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8 shadow-inner">
+                        <i class="fa-solid fa-door-open text-2xl text-tertiary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-4">Aumento de visitas presenciais</h3>
+                    <p class="text-primary/70 leading-relaxed text-lg">
+                        Gerar um volume maior de visitantes espontâneos qualificados, ou seja, pessoas com real potencial de compra cruzando a porta das unidades.
+                    </p>
+                </div>
+                
+                <!-- Objetivo 2 -->
+                <div class="glass-card p-10 rounded-3xl border-t-4 border-t-v4red text-left reveal reveal-delay-2">
+                    <div class="bg-v4red/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-8 shadow-inner">
+                        <i class="fa-solid fa-bullseye text-2xl text-v4red"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-4">Captação digital eficiente</h3>
+                    <p class="text-primary/70 leading-relaxed text-lg">
+                        Escalar a geração de contatos qualificados vindos das redes sociais, garantindo que o investimento na internet se traduza em clientes sentados na mesa de negociação.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Semana 2 -->
+    <section class="py-24 bg-secondary relative">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-20 reveal">
+                <span class="inline-block py-1 px-4 rounded-full bg-v4red/10 border border-v4red/20 text-v4red font-bold tracking-widest uppercase text-xs mb-4">Semana 2</span>
+                <h2 class="text-4xl md:text-5xl font-black text-primary">Pesquisa de Mercado & Posicionamento</h2>
+            </div>
+
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl mb-20 reveal">
+                <div class="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-transparent z-10"></div>
+                <img src="https://www.bioritmo.com.br/_next/image?url=https%3A%2F%2Fassets-bio-digital-cms.bioritmo.com.br%2FDSC_09036_desktop_7162ec9116.webp&w=1920&q=75" alt="Bio Ritmo Ambiente" class="w-full h-[400px] object-cover opacity-80 hover:opacity-100 transition duration-700 transform hover:scale-105">
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-20">
+                <!-- Card 1 -->
+                <div class="glass-card p-10 rounded-3xl relative overflow-hidden group reveal">
+                    <div class="absolute -top-10 -right-10 p-4 opacity-5 group-hover:opacity-10 group-hover:scale-110 transition duration-500">
+                        <i class="fa-solid fa-handshake text-[150px] text-tertiary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4 relative z-10">Reenquadramento de Categoria: De "Academia" para "Clube Social e de Negócios"</h3>
+                    <p class="text-primary/70 mb-8 relative z-10 leading-relaxed">O público-alvo (Classes A/B) em Piracicaba possui alta renda mas sofre com a escassez de tempo. O posicionamento deve deixar de vender "aluguel de equipamentos" para vender um ecossistema de produtividade e networking.</p>
+                    <div class="bg-tertiary/10 border-l-4 border-tertiary p-5 rounded-r-xl relative z-10">
+                        <p class="text-primary font-medium"><span class="text-tertiary font-bold"><i class="fa-solid fa-bolt mr-2"></i>Impacto:</span> Justifica o ticket médio de R$ 375,00 a R$ 400,00 e atrai o executivo que busca otimizar seu tempo, transformando a ida à academia em um investimento em sua rede de contatos e saúde mental.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-10 rounded-3xl relative overflow-hidden group reveal reveal-delay-1">
+                    <div class="absolute -top-10 -right-10 p-4 opacity-5 group-hover:opacity-10 group-hover:scale-110 transition duration-500">
+                        <i class="fa-solid fa-store text-[150px] text-tertiary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4 relative z-10">A PUV (Proposta Única de Valor) como "Shopping de Experiência Esportiva"</h3>
+                    <p class="text-primary/70 mb-8 relative z-10 leading-relaxed">A Bio Ritmo concentra Micro Gyms (Torq, Race, Vidya) sob o mesmo teto. A comunicação digital deve focar na conveniência de ter estúdios boutique especializados sem precisar pagar múltiplas mensalidades.</p>
+                    <div class="bg-tertiary/10 border-l-4 border-tertiary p-5 rounded-r-xl relative z-10">
+                        <p class="text-primary font-medium"><span class="text-tertiary font-bold"><i class="fa-solid fa-bolt mr-2"></i>Impacto:</span> Escala a captação digital ao oferecer uma solução completa para quem hoje está "frustrado com opções low-cost" ou gasta excessivamente em estúdios isolados.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-10 rounded-3xl relative overflow-hidden group reveal">
+                    <div class="absolute -top-10 -right-10 p-4 opacity-5 group-hover:opacity-10 group-hover:scale-110 transition duration-500">
+                        <i class="fa-solid fa-shield-heart text-[150px] text-tertiary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4 relative z-10">Combate à "Gymtimidation" (Intimidação por Academia)</h3>
+                    <p class="text-primary/70 mb-8 relative z-10 leading-relaxed">A pesquisa identificou que o excesso de foco em corpos perfeitos afasta o "público inativo premium". O posicionamento deve focar no alívio do estresse e combate ao burnout.</p>
+                    <div class="bg-tertiary/10 border-l-4 border-tertiary p-5 rounded-r-xl relative z-10">
+                        <p class="text-primary font-medium"><span class="text-tertiary font-bold"><i class="fa-solid fa-bolt mr-2"></i>Impacto:</span> Aumenta as visitas presenciais de um oceano azul de 47% a 52% da população que é sedentária por não se sentir acolhida em ambientes fitness tradicionais.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-10 rounded-3xl relative overflow-hidden group reveal reveal-delay-1">
+                    <div class="absolute -top-10 -right-10 p-4 opacity-5 group-hover:opacity-10 group-hover:scale-110 transition duration-500">
+                        <i class="fa-solid fa-route text-[150px] text-tertiary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4 relative z-10">Onboarding como Ferramenta de Conversão Presencial</h3>
+                    <p class="text-primary/70 mb-8 relative z-10 leading-relaxed">Identificou-se uma falha crítica: clientes novos muitas vezes não recebem o tour completo. O tour deve ser o ápice da experiência, focado na "necessidade emocional" antes de apresentar planos.</p>
+                    <div class="bg-tertiary/10 border-l-4 border-tertiary p-5 rounded-r-xl relative z-10">
+                        <p class="text-primary font-medium"><span class="text-tertiary font-bold"><i class="fa-solid fa-bolt mr-2"></i>Impacto:</span> Garante que o lead qualificado vindo do digital, ao cruzar a porta, tenha uma percepção de valor imediata através do acolhimento, aumentando drasticamente a taxa de fechamento na mesa.</p>
+                    </div>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="glass-card p-10 rounded-3xl relative overflow-hidden group md:col-span-2 reveal">
+                    <div class="absolute -top-20 -right-10 p-4 opacity-5 group-hover:opacity-10 group-hover:scale-110 transition duration-500">
+                        <i class="fa-solid fa-user-tie text-[250px] text-tertiary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4 relative z-10">Foco no "Cliente Roberto" (Avatar Executivo)</h3>
+                    <p class="text-primary/70 mb-8 max-w-4xl relative z-10 leading-relaxed">A segmentação foca em C-Levels e empresários de bairros nobres (São Dimas, Bairro Alto). As campanhas digitais devem utilizar gatilhos de exclusividade e status.</p>
+                    <div class="bg-tertiary/10 border-l-4 border-tertiary p-5 rounded-r-xl max-w-4xl relative z-10">
+                        <p class="text-primary font-medium"><span class="text-tertiary font-bold"><i class="fa-solid fa-bolt mr-2"></i>Impacto:</span> Garante que o investimento em tráfego atraia pessoas com real potencial de compra, evitando "curiosos" e otimizando o custo por lead qualificado.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center reveal">
+                <a href="https://drive.google.com/file/d/1QTAdOrMMeZcDJIN7CADNyCTFvWyY-Trp/view?usp=sharing" target="_blank" class="inline-flex items-center gap-4 bg-v4red text-white font-bold py-5 px-10 rounded-full hover:bg-red-700 hover:-translate-y-1 transition-all duration-300 shadow-[0_10px_30px_rgba(229,9,20,0.4)]">
+                    <i class="fa-solid fa-file-pdf text-2xl"></i> ACESSAR MATERIAL COMPLETO
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Semana 3 -->
+    <section class="py-24 bg-darkAlt border-y border-white/5 relative">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-20 reveal">
+                <span class="inline-block py-1 px-4 rounded-full bg-v4red/10 border border-v4red/20 text-v4red font-bold tracking-widest uppercase text-xs mb-4">Semana 3</span>
+                <h2 class="text-4xl md:text-5xl font-black text-primary">Diagnóstico Marketing</h2>
+            </div>
+
+            <div class="relative mb-20 reveal flex justify-center">
+                <div class="absolute inset-0 bg-v4red/5 blur-3xl rounded-full w-3/4 h-3/4 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                <img src="https://assets-bio-digital-cms.bioritmo.com.br/1_mobile_4cb1a239ee.png" alt="App Bio Ritmo" class="relative z-10 w-full max-w-sm h-auto object-cover rounded-3xl shadow-2xl hover:-translate-y-2 transition duration-500">
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-20">
+                <!-- Card 1 -->
+                <div class="glass-card p-10 rounded-3xl reveal">
+                    <div class="w-14 h-14 rounded-xl bg-v4red/10 text-v4red flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4">Gargalo de Autonomia no Google Ads</h3>
+                    <p class="text-primary/70 mb-8 leading-relaxed">O diagnóstico revela que a unidade de Piracicaba não possui autonomia sobre as campanhas de Google, que são gerenciadas pela rede institucional.</p>
+                    <div class="bg-v4red/5 border-l-4 border-v4red p-5 rounded-r-xl">
+                        <p class="text-primary font-medium"><span class="text-v4red font-bold">Impacto:</span> Isso limita a captura de demanda local de "fundo de funil" (pessoas buscando especificamente por "academia em Piracicaba"), dificultando o ajuste rápido de lances para converter buscas em visitas imediatas.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-10 rounded-3xl reveal reveal-delay-1">
+                    <div class="w-14 h-14 rounded-xl bg-v4red/10 text-v4red flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-brands fa-meta"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4">Análise da Verba e Canais (Meta Ads)</h3>
+                    <p class="text-primary/70 mb-8 leading-relaxed">A operação local foca no Meta Ads (Facebook/Instagram) com um investimento mensal de R$ 3.000,00 focado em captação direta de leads.</p>
+                    <div class="bg-v4red/5 border-l-4 border-v4red p-5 rounded-r-xl">
+                        <p class="text-primary font-medium"><span class="text-v4red font-bold">Impacto:</span> Para escalar a geração de contatos qualificados, o diagnóstico sugere que a verba deve ser otimizada para segmentações baseadas no "Cliente Roberto" (público executivo) em vez de alcances genéricos.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-10 rounded-3xl reveal">
+                    <div class="w-14 h-14 rounded-xl bg-v4red/10 text-v4red flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4">Eficiência de Ganchos e Ofertas (O "FOMO" Premium)</h3>
+                    <p class="text-primary/70 mb-8 leading-relaxed">As campanhas atuais utilizam ganchos aspiracionais ("Viva sua melhor versão") combinados com escassez temporal ("Condição exclusiva mês de fevereiro") e incentivos de alto valor percebido (Voucher 500 + Matrícula + Kit).</p>
+                    <div class="bg-v4red/5 border-l-4 border-v4red p-5 rounded-r-xl">
+                        <p class="text-primary font-medium"><span class="text-v4red font-bold">Impacto:</span> Este modelo cria o FOMO (Fear of Missing Out), essencial para tirar o público de alta renda da inércia e levá-lo até a unidade para não perder o benefício financeiro e o status do "clube".</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-10 rounded-3xl reveal reveal-delay-1">
+                    <div class="w-14 h-14 rounded-xl bg-v4red/10 text-v4red flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-eye-slash"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4">Ponto Cego no Posicionamento Digital dos Concorrentes</h3>
+                    <p class="text-primary/70 mb-8 leading-relaxed">O diagnóstico identificou que as academias concorrentes em Piracicaba (como a Position) possuem falhas na comunicação do processo de onboarding e na experiência digital.</p>
+                    <div class="bg-v4red/5 border-l-4 border-v4red p-5 rounded-r-xl">
+                        <p class="text-primary font-medium"><span class="text-v4red font-bold">Impacto:</span> Existe uma oportunidade de "oceano azul" para a Bio Ritmo ao exibir digitalmente como é o acolhimento interno, combatendo a Gymtimidation (intimidação) que afasta o público inativo.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card p-10 rounded-3xl md:col-span-2 reveal">
+                    <div class="w-14 h-14 rounded-xl bg-v4red/10 text-v4red flex items-center justify-center text-2xl mb-6 mx-auto md:mx-0">
+                        <i class="fa-solid fa-filter"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-tertiary mb-4 text-center md:text-left">Qualificação vs. Volume no Funil de Vendas</h3>
+                    <p class="text-primary/70 mb-8 max-w-4xl leading-relaxed text-center md:text-left">A segmentação identificada foca em C-Levels, empresários e profissionais liberais que buscam "Networking" e "Concierge", e não apenas treino.</p>
+                    <div class="bg-v4red/5 border-l-4 border-v4red p-5 rounded-r-xl max-w-4xl mx-auto md:mx-0">
+                        <p class="text-primary font-medium text-center md:text-left"><span class="text-v4red font-bold">Impacto:</span> O diagnóstico reforça que o marketing digital não deve buscar o lead mais barato, mas sim o lead que entende que pagar R$ 400,00 é "barato" pelo valor agregado de um clube exclusivo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center reveal">
+                <a href="https://drive.google.com/file/d/1TS3LlDdkHfX-FTAsTtwNf7yCMVtpb4LW/view?usp=sharing" target="_blank" class="inline-flex items-center gap-4 bg-v4red text-white font-bold py-5 px-10 rounded-full hover:bg-red-700 hover:-translate-y-1 transition-all duration-300 shadow-[0_10px_30px_rgba(229,9,20,0.4)]">
+                    <i class="fa-solid fa-chart-line text-2xl"></i> ACESSAR MATERIAL COMPLETO
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Semana 4 -->
+    <section class="py-24 bg-secondary">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-20 reveal">
+                <span class="inline-block py-1 px-4 rounded-full bg-v4red/10 border border-v4red/20 text-v4red font-bold tracking-widest uppercase text-xs mb-4">Semana 4</span>
+                <h2 class="text-4xl md:text-5xl font-black text-primary">Diagnóstico Comercial</h2>
+            </div>
+
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl mb-20 reveal">
+                <img src="https://assets-bio-digital-cms.bioritmo.com.br/BMSC_5376_5a8a47215f.JPG" alt="Estrutura Comercial" class="w-full h-[400px] object-cover opacity-80 hover:opacity-100 transition duration-700 transform hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-transparent"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-20">
+                <!-- Card 1 -->
+                <div class="glass-card p-10 rounded-3xl border-l-4 border-tertiary reveal">
+                    <h3 class="text-2xl font-bold text-primary mb-6">Desalinhamento entre Processo Desenhado e Execução <span class="text-tertiary block text-lg mt-1 font-medium">(Falha no Onboarding)</span></h3>
+                    <p class="text-tertiary/90 font-medium mb-4 leading-relaxed">O nosso fluxo comercial ideal exige uma abordagem consultiva e acolhedora: Recepção (Atendimento Júnior) <i class="fa-solid fa-arrow-right mx-2 text-xs"></i> Consultor de Vendas (Qualificação) <i class="fa-solid fa-arrow-right mx-2 text-xs"></i> Tour Guiado <i class="fa-solid fa-arrow-right mx-2 text-xs"></i> Especialista (Definição da Jornada).</p>
+                    <p class="text-primary/70 leading-relaxed">No entanto, a execução apresenta falhas críticas no "chão de fábrica". Clientes novos (mesmo os que fecharam digitalmente) estão sendo liberados pela recepção diretamente para a musculação sem o tour de apresentação. Isso quebra a percepção de valor logo no primeiro contato e agrava a intimidação do público inativo.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-10 rounded-3xl border-l-4 border-tertiary reveal reveal-delay-1">
+                    <h3 class="text-2xl font-bold text-primary mb-6">Falta de Urgência e Fechamento Incisivo</h3>
+                    <p class="text-primary/70 leading-relaxed">A equipe comercial possui habilidade em apresentar o ecossistema, mas apresenta extrema fraqueza em gerar urgência para o fechamento imediato.</p>
+                    <p class="text-tertiary/90 mt-4 font-medium leading-relaxed">Permite-se que o cliente adie a decisão de compra, desperdiçando o momento da primeira visita onde a emoção e o engajamento estão mais altos. Falta a aplicação de fechamento condicional e escassez real de benefícios.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-10 rounded-3xl border-l-4 border-tertiary reveal">
+                    <h3 class="text-2xl font-bold text-primary mb-6">A "Dor Real" como Único Motor de Conversão</h3>
+                    <p class="text-primary/70 leading-relaxed">A venda do ticket premium não acontece pela simples demonstração de equipamentos de última geração (já que os entusiastas de maquinário podem migrar por preço). A conversão ocorre exclusivamente quando o consultor atinge o lado emocional.</p>
+                    <p class="text-tertiary/90 mt-4 font-medium leading-relaxed">O sucesso comercial depende de o consultor investigar e descobrir o gatilho profundo do cliente (a verdadeira razão por trás do desejo de emagrecer, como a falta de energia ou a baixa autoestima), garantindo que a Bio Ritmo é a solução definitiva para esse problema.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-10 rounded-3xl border-l-4 border-tertiary reveal reveal-delay-1">
+                    <h3 class="text-2xl font-bold text-primary mb-6">Ancoragem de Preço Subutilizada</h3>
+                    <p class="text-primary/70 leading-relaxed">O nosso produto de foco é o Plano Premium Anual (ticket médio de R$ 400,00, com fidelidade de 12 meses). Como operamos com margens espremidas, não fazemos guerra de descontos.</p>
+                    <p class="text-tertiary/90 mt-4 font-medium leading-relaxed">A principal alavanca tática da equipe de vendas deve ser a ancoragem: listar quanto o cliente gastaria externamente contratando modalidades isoladas (estúdios de yoga, ciclismo indoor, crossfit e lutas) e comparar com os R$ 400,00. Isso justifica o valor e transforma a mensalidade em um pacote de alto custo-benefício.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card p-10 rounded-3xl border-l-4 border-v4red md:col-span-2 reveal">
+                    <h3 class="text-2xl font-bold text-primary mb-6">Gestão de Churn e Atrito na Retenção</h3>
+                    <p class="text-primary/70 max-w-5xl leading-relaxed">Existe uma confusão perigosa entre "retenção contratual" (baseada no medo da multa) e a verdadeira lealdade do cliente. Há histórico de atrito e burocracia no cancelamento, o que gera detratores e prejudica a reputação da marca via boca a boca na alta sociedade.</p>
+                    <div class="bg-v4red/10 border border-v4red/30 p-6 rounded-xl mt-6">
+                        <p class="text-white font-medium max-w-5xl leading-relaxed"><i class="fa-solid fa-circle-exclamation text-v4red mr-2"></i>Na gestão de evasão, os professores têm a rotina de ligar para clientes ausentes, mas a janela crítica de salvamento é estritamente nos primeiros 15 dias de falta. Passados 30 dias, o cliente já está decidido a cancelar e a reversão é praticamente nula.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center reveal">
+                <a href="https://drive.google.com/file/d/1gjLQYlLXdtAojZBWG9-I6hjPiSxx22wi/view?usp=sharing" target="_blank" class="inline-flex items-center gap-4 bg-v4red text-white font-bold py-5 px-10 rounded-full hover:bg-red-700 hover:-translate-y-1 transition-all duration-300 shadow-[0_10px_30px_rgba(229,9,20,0.4)]">
+                    <i class="fa-solid fa-users-gear text-2xl"></i> ACESSAR MATERIAL COMPLETO
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entregáveis - Bloco de 3 Contêineres -->
+    <section class="py-32 bg-darkAlt border-y border-white/5 relative">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="text-center mb-24 reveal">
+                <h2 class="text-4xl md:text-5xl font-black text-primary mb-6 uppercase tracking-widest">Entregáveis Estratégicos</h2>
+                <div class="w-24 h-1.5 bg-v4red mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                
+                <!-- Contêiner 1: Criativos -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col group hover:border-tertiary transition duration-500 shadow-2xl reveal">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://github.com/ohebertfernandes/bioritmo/blob/main/Sem%20nome%20(1280%20x%201920%20px).png?raw=true" alt="Criativos para anúncio" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#161819] via-[#161819]/40 to-transparent"></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col items-center text-center relative z-10">
+                        <div class="w-20 h-20 bg-secondary rounded-2xl flex items-center justify-center -mt-16 mb-6 shadow-xl border border-white/10 transform group-hover:-translate-y-2 transition duration-300">
+                            <i class="fa-solid fa-paint-brush text-3xl text-tertiary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-4">Criativos para anúncio</h3>
+                        <p class="text-primary/60 mb-8 flex-grow leading-relaxed">Design estratégico alinhado ao novo posicionamento High-End, focado na atração de audiência qualificada e geração de desejo profundo.</p>
+                        <a href="https://drive.google.com/drive/folders/1RLIOLnxqiACSJLXRSMrrccaFOx4ajsbe?usp=sharing" target="_blank" class="w-full block bg-tertiary/10 hover:bg-v4red text-primary font-bold py-4 px-6 rounded-xl transition duration-300 border border-tertiary/20 hover:border-transparent uppercase tracking-wider text-sm">
+                            Acessar Criativos <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contêiner 2: Landing Page -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col group hover:border-tertiary transition duration-500 shadow-2xl reveal reveal-delay-1">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://github.com/ohebertfernandes/bioritmo/blob/main/Captura%20de%20tela%202026-03-27%20165939.png?raw=true" alt="Landing Page" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 object-top">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#161819] via-[#161819]/40 to-transparent"></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col items-center text-center relative z-10">
+                        <div class="w-20 h-20 bg-secondary rounded-2xl flex items-center justify-center -mt-16 mb-6 shadow-xl border border-white/10 transform group-hover:-translate-y-2 transition duration-300">
+                            <i class="fa-solid fa-laptop-code text-3xl text-tertiary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-4">Landing Page</h3>
+                        <p class="text-primary/60 mb-8 flex-grow leading-relaxed">Página de alta conversão estruturada metodicamente para combater objeções, ancorar o valor e capturar leads de fundo de funil.</p>
+                        <a href="https://ohebertfernandes.github.io/bioritmo/" target="_blank" class="w-full block bg-tertiary/10 hover:bg-v4red text-primary font-bold py-4 px-6 rounded-xl transition duration-300 border border-tertiary/20 hover:border-transparent uppercase tracking-wider text-sm">
+                            Acessar LP <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contêiner 3: Forecast -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col group hover:border-tertiary transition duration-500 shadow-2xl reveal reveal-delay-2">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://github.com/ohebertfernandes/bioritmo/blob/main/Captura%20de%20tela%202026-03-27%20185633.png?raw=true" alt="Forecast e Projeção" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 object-top">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#161819] via-[#161819]/40 to-transparent"></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col items-center text-center relative z-10">
+                        <div class="w-20 h-20 bg-secondary rounded-2xl flex items-center justify-center -mt-16 mb-6 shadow-xl border border-white/10 transform group-hover:-translate-y-2 transition duration-300">
+                            <i class="fa-solid fa-chart-pie text-3xl text-tertiary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-4">Forecast / Projeção</h3>
+                        <p class="text-primary/60 mb-8 flex-grow leading-relaxed">Projeção matemática e financeira do funil de marketing e vendas, desenhando com precisão os cenários e metas estipuladas.</p>
+                        <a href="https://docs.google.com/spreadsheets/d/15wejd_HNw4KUnPZGA8K5FFO_u9A2uhlUZc33zirBqRQ/edit?usp=sharing" target="_blank" class="w-full block bg-tertiary/10 hover:bg-v4red text-primary font-bold py-4 px-6 rounded-xl transition duration-300 border border-tertiary/20 hover:border-transparent uppercase tracking-wider text-sm">
+                            Acessar Projeção <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Estratégia Integrada -->
+    <section class="py-24 bg-[#111213] relative z-10 reveal">
+        <div class="container mx-auto px-4 max-w-7xl text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-primary mb-6">Estratégia Integrada</h2>
+            <p class="text-xl text-tertiary/80 max-w-3xl mx-auto mb-16">As jornadas trabalham em sinergia cirúrgica para maximizar o alcance e a conversão em diferentes canais simultaneamente.</p>
+            
+            <!-- Container com animação de brilho (Glow/Blur) -->
+            <div class="relative rounded-3xl border border-white/5 bg-black/50 mx-auto max-w-6xl glow-image-container cursor-pointer">
+                <img src="https://github.com/ohebertfernandes/bioritmo/blob/main/Captura%20de%20tela%202026-03-27%20192835.png?raw=true" alt="Roadmap Estratégia Integrada" class="w-full h-auto object-contain rounded-3xl relative z-10 transition-transform duration-700 hover:scale-[1.01]">
+            </div>
+        </div>
+    </section>
+
+    <!-- Encerramento & CTA Geral -->
+    <section class="py-32 bg-darkAlt text-center border-t border-white/10 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-primary mb-10 reveal">Acesse aqui todos os materiais do Mapa Estratégico Digital:</h2>
+            <a href="https://drive.google.com/drive/folders/1hJzoscerfxPqXtkqU_dyr2JnkllR80E7?usp=drive_link" target="_blank" class="inline-flex items-center gap-4 bg-tertiary text-secondary font-black py-5 px-12 rounded-full hover:bg-white hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(240,229,213,0.4)] mb-24 reveal">
+                <i class="fa-brands fa-google-drive text-3xl"></i> ACESSAR O DRIVE COMPLETO
+            </a>
+
+            <div class="mt-12 space-y-6 reveal">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-v4red tracking-tighter opacity-90 drop-shadow-[0_0_20px_rgba(229,9,20,0.6)]">
+                    WELCOME TO V4 COMPANY
+                </h1>
+                <p class="text-xl md:text-2xl font-medium text-tertiary tracking-widest uppercase">
+                    OBRIGADO POR ABRIR AS PORTAS PARA A V4 COMPANY
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-v4red py-14 flex flex-col items-center justify-center relative z-20 shadow-inner">
+        <p class="text-white/90 font-bold tracking-[0.2em] uppercase text-xs mb-6">Produzido por:</p>
+        <img src="https://imgur.com/SU08Zb0.png" alt="V4 Company Logo Branca" class="h-16 hover:scale-105 transition-transform drop-shadow-md">
+    </footer>
+
+    <!-- Script de Animação de Scroll e Cursor Glow -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animação on Scroll
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Aciona no primeiro load
+
+            // Animação da Luz do Cursor (Glow)
+            const cursorGlow = document.createElement('div');
+            cursorGlow.id = 'cursor-glow';
+            document.body.appendChild(cursorGlow);
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let currentX = mouseX;
+            let currentY = mouseY;
+            let isMouseIn = false;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                if (!isMouseIn) {
+                    cursorGlow.style.opacity = '1';
+                    isMouseIn = true;
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                cursorGlow.style.opacity = '0';
+                isMouseIn = false;
+            });
+
+            function updateGlow() {
+                // Easing suave (0.1) para movimento fluido
+                currentX += (mouseX - currentX) * 0.1;
+                currentY += (mouseY - currentY) * 0.1;
+                cursorGlow.style.transform = `translate3d(calc(${currentX}px - 50%), calc(${currentY}px - 50%), 0)`;
+                requestAnimationFrame(updateGlow);
+            }
+            updateGlow();
+        });
+    </script>
+</body>
+</html>
